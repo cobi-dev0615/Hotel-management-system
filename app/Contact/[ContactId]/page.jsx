@@ -13,6 +13,7 @@ function Page({ params }) {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("Edhotel Contact");
   const [html, setHtml] = useState("");
+  const [name, setName] = useState("");
 
   useEffect(() => {
     axios.get(`https://ed-hotel-api.vercel.app/Contact/${params.ContactId}`)
@@ -20,6 +21,7 @@ function Page({ params }) {
         setEmail(res.data.email);
         setSubject(res.data.subject || "Edhotel Contact");
         setHtml(res.data.html);
+        setName(res.data.name)
       })
       .catch((error) => {
         console.error('Error fetching contact:', error);
@@ -83,6 +85,7 @@ function Page({ params }) {
       backgroundPosition: 'center',
     }} className="flex flex-col p-6 w-full justify-center items-center ">
         <form ref={formRef} onSubmit={sendEmail} className="flex flex-col space-y-4 p-12 text-black backdrop-blur-sm rounded-md">
+          <div className="text-center text-white text-3xl">Send Email To {(name).split(' ')[0]}</div>
           <input
             type="email"
             value={email}
